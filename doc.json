@@ -1,0 +1,1849 @@
+{
+  "info": {
+    "title": "SimpleCURD",
+    "description": "数据库管理系统API文档",
+    "version": "2021-02-24T08:42:53.260Z",
+    "host": "http://127.0.0.1:4000",
+    "basePath": "/api"
+  },
+  "genTime": "2/24/2021 4:42:56 PM",
+  "errorManager": {
+    "map": {},
+    "codes": {}
+  },
+  "schema": {
+    "options": {},
+    "map": {},
+    "type": {
+      "options": {},
+      "map": {}
+    }
+  },
+  "typeManager": {
+    "options": {},
+    "map": {}
+  },
+  "group": {
+    "Index": "首页",
+    "Admin": "管理员",
+    "Schema": "模型",
+    "Collect": "数据收集",
+    "Project": "项目",
+    "Table": "表格"
+  },
+  "types": {
+    "Boolean": {
+      "description": "布尔值",
+      "tsType": "boolean",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "Boolean",
+      "checker": "(v) => typeof v === \"boolean\" || (typeof v === \"string\" && validator.isBoolean(v))",
+      "formatter": "(v) => typeof v === \"boolean\" ? v : parseQueryBoolean(v, !!v)"
+    },
+    "Date": {
+      "description": "日期(2017-05-01)",
+      "tsType": "Date",
+      "isBuiltin": true,
+      "name": "Date",
+      "checker": "(v) => v instanceof Date || (typeof v === \"string\" && v.split(\"-\").length === 3)"
+    },
+    "String": {
+      "description": "字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "String",
+      "checker": "(v) => typeof v === \"string\""
+    },
+    "TrimString": {
+      "description": "自动去首尾空格的字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "TrimString",
+      "checker": "(v) => typeof v === \"string\"",
+      "formatter": "(v) => v.trim()"
+    },
+    "Number": {
+      "description": "数值",
+      "tsType": "number",
+      "isBuiltin": true,
+      "name": "Number",
+      "parser": "(v) => Number(v)",
+      "checker": "(v, p) => {\n            const ok = !isNaN(v);\n            if (ok && p) {\n                if (\"min\" in p && !(v >= p.min)) {\n                    return false;\n                }\n                if (\"max\" in p && !(v <= p.max)) {\n                    return false;\n                }\n            }\n            return ok;\n        }"
+    },
+    "Integer": {
+      "description": "整数",
+      "tsType": "number",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "Integer",
+      "checker": "(v) => validator.isInt(String(v))",
+      "formatter": "(v) => Number(v)"
+    },
+    "Float": {
+      "description": "浮点数",
+      "tsType": "number",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "Float",
+      "checker": "(v) => validator.isFloat(String(v))",
+      "formatter": "(v) => Number(v)"
+    },
+    "Object": {
+      "description": "对象",
+      "tsType": "Record<string, any>",
+      "isBuiltin": true,
+      "name": "Object",
+      "checker": "(v) => v && typeof v === \"object\""
+    },
+    "Array": {
+      "description": "数组",
+      "tsType": "any[]",
+      "isBuiltin": true,
+      "name": "Array",
+      "checker": "(v) => Array.isArray(v)"
+    },
+    "JSON": {
+      "description": "来源于JSON字符串的对象",
+      "tsType": "Record<string, any>",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "JSON",
+      "checker": "(v) => typeof v === \"string\" && validator.isJSON(v)",
+      "formatter": "(v) => JSON.parse(v)"
+    },
+    "JSONString": {
+      "description": "JSON字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "isDefaultFormat": true,
+      "name": "JSONString",
+      "checker": "(v) => typeof v === \"string\" && validator.isJSON(v)",
+      "formatter": "(v) => v.trim()"
+    },
+    "Any": {
+      "description": "任意类型",
+      "tsType": "any",
+      "isBuiltin": true,
+      "name": "Any",
+      "checker": "(_) => true"
+    },
+    "MongoIdString": {
+      "description": "MongoDB ObjectId 字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "MongoIdString",
+      "checker": "(v) => validator.isMongoId(String(v))"
+    },
+    "Email": {
+      "description": "邮箱地址",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "Email",
+      "checker": "(v) => typeof v === \"string\" && validator.isEmail(v)"
+    },
+    "Domain": {
+      "description": "域名（比如：domain.com）",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "Domain",
+      "checker": "(v) => typeof v === \"string\" && validator.isFQDN(v)"
+    },
+    "Alpha": {
+      "description": "字母字符串（a-zA-Z）",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "Alpha",
+      "checker": "(v) => typeof v === \"string\" && validator.isAlpha(v)"
+    },
+    "AlphaNumeric": {
+      "description": "字母和数字字符串（a-zA-Z0-9）",
+      "tsType": "string | number",
+      "isBuiltin": true,
+      "name": "AlphaNumeric",
+      "checker": "(v) => typeof v === \"string\" && validator.isAlphanumeric(v)"
+    },
+    "Ascii": {
+      "description": "ASCII字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "Ascii",
+      "checker": "(v) => typeof v === \"string\" && validator.isAscii(v)"
+    },
+    "Base64": {
+      "description": "base64字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "Base64",
+      "checker": "(v) => typeof v === \"string\" && validator.isBase64(v)"
+    },
+    "URL": {
+      "description": "URL字符串",
+      "tsType": "string",
+      "isBuiltin": true,
+      "name": "URL",
+      "checker": "(v) => typeof v === \"string\" && validator.isURL(v)"
+    },
+    "ENUM": {
+      "description": "枚举类型",
+      "tsType": "any",
+      "isBuiltin": true,
+      "isParamsRequired": true,
+      "name": "ENUM",
+      "checker": "(v, p) => p && v && p.indexOf(v) > -1"
+    },
+    "IntArray": {
+      "description": "逗号分隔的Int数组",
+      "tsType": "number[]",
+      "isBuiltin": true,
+      "name": "IntArray",
+      "parser": "(v) => {\n            if (Array.isArray(v))\n                return v;\n            return String(v)\n                .split(\",\")\n                .map(n => Number(n))\n                .sort();\n        }",
+      "checker": "(v) => {\n            let ok = Array.isArray(v);\n            v.forEach(n => {\n                ok = ok && validator.isInt(String(n));\n            });\n            return ok;\n        }"
+    },
+    "StringArray": {
+      "isDefaultFormat": true,
+      "description": "逗号分隔的字符串数组",
+      "tsType": "string[]",
+      "isBuiltin": true,
+      "name": "StringArray",
+      "parser": "(v) => (Array.isArray(v) ? v : String(v).split(\",\"))",
+      "checker": "(v) => {\n            return Array.isArray(v);\n        }",
+      "formatter": "(arr) => arr.map(v => String(v).trim())"
+    },
+    "NullableString": {
+      "description": "可为null字符串",
+      "tsType": "string | null",
+      "isBuiltin": true,
+      "name": "NullableString",
+      "checker": "(v) => typeof v === \"string\" || v === null"
+    },
+    "NullableInteger": {
+      "description": "可为null整数",
+      "tsType": "number | null",
+      "isBuiltin": true,
+      "name": "NullableInteger",
+      "checker": "(v) => validator.isInt(String(v)) || v === null",
+      "formatter": "(v) => Number(v)"
+    }
+  },
+  "apis": {
+    "GET_/index": {
+      "method": "get",
+      "path": "/index",
+      "realPath": "/index",
+      "examples": [],
+      "middlewares": {},
+      "query": {},
+      "body": {},
+      "params": {},
+      "group": "Index",
+      "title": "测试路由",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": false
+    },
+    "POST_/admin/login": {
+      "method": "post",
+      "path": "/admin/login",
+      "realPath": "/admin/login",
+      "examples": [
+        {
+          "name": "管理员登录 - 成功",
+          "path": "/api/admin/login",
+          "input": {
+            "username": "yourtion",
+            "password": "123456"
+          },
+          "output": {
+            "success": true,
+            "result": {
+              "msg": "登录成功",
+              "nickname": "Yourtion",
+              "user": "yourtion",
+              "role": "super",
+              "projects": []
+            }
+          }
+        },
+        {
+          "name": "管理员登录 - 失败",
+          "path": "/api/admin/login",
+          "input": {
+            "username": "yourtion",
+            "password": "123456"
+          },
+          "output": {
+            "success": false,
+            "error_code": -1,
+            "message": "用户名或密码错误",
+            "msg": "用户名或密码错误"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "username": {
+          "type": "String",
+          "comment": "管理员用户名",
+          "required": true
+        },
+        "password": {
+          "type": "String",
+          "comment": "管理员密码",
+          "required": true
+        },
+        "remember": {
+          "type": "Boolean",
+          "comment": "记住我（对Web有效，生成cookie）"
+        }
+      },
+      "params": {},
+      "group": "Admin",
+      "title": "管理员登录",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/admin/change_password": {
+      "method": "post",
+      "path": "/admin/change_password",
+      "realPath": "/admin/change_password",
+      "examples": [
+        {
+          "name": "更改管理员密码",
+          "path": "/api/admin/change_password",
+          "input": {
+            "old_password": "123456",
+            "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "old_password": {
+          "type": "String",
+          "comment": "原密码",
+          "required": true
+        },
+        "password": {
+          "type": "String",
+          "comment": "新密码",
+          "required": true
+        }
+      },
+      "params": {},
+      "group": "Admin",
+      "title": "更改管理员密码",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/admin/logout": {
+      "method": "get",
+      "path": "/admin/logout",
+      "realPath": "/admin/logout",
+      "examples": [
+        {
+          "name": "管理员退出登录 - 失败",
+          "path": "/api/admin/logout",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": "你还没有登录，先登录下再试试！"
+          }
+        },
+        {
+          "name": "管理员登录 - 成功",
+          "path": "/api/admin/logout",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": "退出成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {},
+      "params": {},
+      "group": "Admin",
+      "title": "管理员退出登录",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/admins": {
+      "method": "get",
+      "path": "/admins",
+      "realPath": "/admins",
+      "examples": [
+        {
+          "name": "管理员列表",
+          "path": "/api/admins",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": {
+              "page_data": {
+                "page": 1,
+                "page_count": 30,
+                "count": 1
+              },
+              "list": [
+                {
+                  "id": 1,
+                  "name": "yourtion",
+                  "nickname": "Yourtion",
+                  "role": "super",
+                  "note": null,
+                  "created_at": "2019-10-08T09:48:21.000Z",
+                  "updated_at": "2021-02-24T08:42:53.000Z"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "page": {
+          "type": "Integer",
+          "comment": "第n页",
+          "default": 1
+        },
+        "page_count": {
+          "type": "Integer",
+          "comment": "每页数量（默认30）",
+          "default": 30
+        },
+        "order": {
+          "type": "String",
+          "comment": "排序字段（默认id）"
+        },
+        "asc": {
+          "type": "Boolean",
+          "comment": "是否升序（默认false）"
+        },
+        "limit": {
+          "type": "Integer",
+          "comment": "限制n条数据（优先）"
+        },
+        "offset": {
+          "type": "Integer",
+          "comment": "跳过n条数据（优先）"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Admin",
+      "title": "管理员列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/admins/simple": {
+      "method": "get",
+      "path": "/admins/simple",
+      "realPath": "/admins/simple",
+      "examples": [
+        {
+          "name": "管理员简化列表",
+          "path": "/api/admins/simple",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": [
+              {
+                "id": 1,
+                "name": "yourtion"
+              }
+            ]
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {},
+      "params": {},
+      "group": "Admin",
+      "title": "管理员简化列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/admin/add": {
+      "method": "post",
+      "path": "/admin/add",
+      "realPath": "/admin/add",
+      "examples": [
+        {
+          "name": "添加管理员",
+          "path": "/api/admin/add",
+          "input": {
+            "name": "4:42:53 PM",
+            "password": "123456789",
+            "role": "editor",
+            "nickname": "Yourtion"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "id": {
+          "type": "Integer",
+          "comment": "管理员ID"
+        },
+        "name": {
+          "type": "String",
+          "comment": "管理员用户名"
+        },
+        "nickname": {
+          "type": "String",
+          "comment": "管理员昵称"
+        },
+        "password": {
+          "type": "String",
+          "comment": "密码"
+        },
+        "role": {
+          "type": "ENUM",
+          "comment": "权限（super 超级管理员、editor 编辑、viewer 查看）",
+          "params": [
+            "super",
+            "editor",
+            "viewer"
+          ]
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "备注"
+        }
+      },
+      "params": {},
+      "group": "Admin",
+      "title": "添加管理员",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "PUT_/admin/edit": {
+      "method": "put",
+      "path": "/admin/edit",
+      "realPath": "/admin/edit",
+      "examples": [
+        {
+          "name": "修改管理员信息",
+          "path": "/api/admin/edit",
+          "input": {
+            "id": 13,
+            "nickname": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)",
+            "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "id": {
+          "type": "Integer",
+          "comment": "管理员ID"
+        },
+        "name": {
+          "type": "String",
+          "comment": "管理员用户名"
+        },
+        "nickname": {
+          "type": "String",
+          "comment": "管理员昵称"
+        },
+        "password": {
+          "type": "String",
+          "comment": "密码"
+        },
+        "role": {
+          "type": "ENUM",
+          "comment": "权限（super 超级管理员、editor 编辑、viewer 查看）",
+          "params": [
+            "super",
+            "editor",
+            "viewer"
+          ]
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "备注"
+        }
+      },
+      "params": {},
+      "group": "Admin",
+      "title": "修改管理员信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "DELETE_/admin/delete": {
+      "method": "delete",
+      "path": "/admin/delete",
+      "realPath": "/admin/delete",
+      "examples": [
+        {
+          "name": "删除管理员",
+          "path": "/api/admin/delete?admin_id=13",
+          "input": {
+            "admin_id": 13
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "admin_id": {
+          "type": "Integer",
+          "comment": "管理员ID"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Admin",
+      "title": "删除管理员",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/collect/:table": {
+      "method": "get",
+      "path": "/collect/:table",
+      "realPath": "/collect/:table",
+      "examples": [
+        {
+          "name": "数据表信息",
+          "path": "/api/collect/collect_test",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": {
+              "schema": {
+                "id": {
+                  "name": "id",
+                  "type": "Integer",
+                  "comment": "",
+                  "nullable": false,
+                  "default": null
+                },
+                "article": {
+                  "name": "article",
+                  "type": "String",
+                  "comment": "",
+                  "nullable": false,
+                  "default": ""
+                },
+                "count": {
+                  "name": "count",
+                  "type": "Integer",
+                  "comment": "",
+                  "nullable": false,
+                  "default": "0"
+                }
+              },
+              "primary": "id",
+              "id": 1,
+              "table_name": "collect_test",
+              "is_update": 1
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {},
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "数据表信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/collect/:table": {
+      "method": "post",
+      "path": "/collect/:table",
+      "realPath": "/collect/:table",
+      "examples": [
+        {
+          "name": "创建收集数据",
+          "path": "/api/collect/collect_test",
+          "input": {
+            "data": {
+              "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+            }
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        },
+        {
+          "name": "创建收集数据",
+          "path": "/api/collect/collect_test",
+          "input": {
+            "data": {
+              "count": 30,
+              "id": 1,
+              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+            },
+            "update": true
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "data": {
+          "type": "Object",
+          "comment": "收集的数据",
+          "required": true
+        },
+        "update": {
+          "type": "Boolean",
+          "comment": "插入冲突是否更新数据"
+        },
+        "info": {
+          "type": "Boolean",
+          "comment": "是否需要插入后详情"
+        }
+      },
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "创建收集数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "PUT_/collect/:table": {
+      "method": "put",
+      "path": "/collect/:table",
+      "realPath": "/collect/:table",
+      "examples": [
+        {
+          "name": "修改收集数据",
+          "path": "/api/collect/collect_test",
+          "input": {
+            "field": "id",
+            "data": {
+              "count": 20,
+              "id": 2
+            }
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "field": {
+          "type": "String",
+          "comment": "唯一键名",
+          "required": true
+        },
+        "data": {
+          "type": "Object",
+          "comment": "需要修改的对象",
+          "required": true
+        }
+      },
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "修改收集数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/collect/:table/list": {
+      "method": "get",
+      "path": "/collect/:table/list",
+      "realPath": "/collect/:table/list",
+      "examples": [
+        {
+          "name": "获取收集数据列表",
+          "path": "/api/collect/collect_test/list",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": {
+              "page_data": {
+                "page": 1,
+                "page_count": 30,
+                "count": 2
+              },
+              "list": [
+                {
+                  "id": 1,
+                  "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "count": 30
+                },
+                {
+                  "id": 2,
+                  "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "count": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "page": {
+          "type": "Integer",
+          "comment": "第n页",
+          "default": 1
+        },
+        "page_count": {
+          "type": "Integer",
+          "comment": "每页数量（默认30）",
+          "default": 30
+        },
+        "order": {
+          "type": "String",
+          "comment": "排序字段（默认id）"
+        },
+        "asc": {
+          "type": "Boolean",
+          "comment": "是否升序（默认false）"
+        },
+        "limit": {
+          "type": "Integer",
+          "comment": "限制n条数据（优先）"
+        },
+        "offset": {
+          "type": "Integer",
+          "comment": "跳过n条数据（优先）"
+        }
+      },
+      "body": {},
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "获取收集数据列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/collect/:table/item": {
+      "method": "get",
+      "path": "/collect/:table/item",
+      "realPath": "/collect/:table/item",
+      "examples": [
+        {
+          "name": "获取收集数据条目",
+          "path": "/api/collect/collect_test/item?field=id&data=2&rank=id&count=true",
+          "input": {
+            "field": "id",
+            "data": 2,
+            "rank": "id",
+            "count": true
+          },
+          "output": {
+            "success": true,
+            "result": {
+              "id": 2,
+              "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+              "count": 2,
+              "rank": 1
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "field": {
+          "type": "String",
+          "comment": "键名",
+          "required": true
+        },
+        "data": {
+          "type": "String",
+          "comment": "键值",
+          "required": true
+        },
+        "rank": {
+          "type": "String",
+          "comment": "排名字段",
+          "required": false
+        },
+        "count": {
+          "type": "Boolean",
+          "comment": "是否获取总数",
+          "required": false
+        }
+      },
+      "body": {},
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "获取收集数据条目",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/collect/:table/incr": {
+      "method": "post",
+      "path": "/collect/:table/incr",
+      "realPath": "/collect/:table/incr",
+      "examples": [
+        {
+          "name": "获取收集数据列自增",
+          "path": "/api/collect/collect_test/incr",
+          "input": {
+            "primary": "2",
+            "field": "count",
+            "count": 2
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "primary": {
+          "type": "String",
+          "comment": "主键值",
+          "required": true
+        },
+        "primaryName": {
+          "type": "String",
+          "comment": "主键名"
+        },
+        "field": {
+          "type": "String",
+          "comment": "增加键",
+          "required": true
+        },
+        "count": {
+          "type": "Integer",
+          "comment": "增加数量(默认1)",
+          "required": false,
+          "default": 1
+        }
+      },
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Collect",
+      "title": "获取收集数据列自增",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/projects": {
+      "method": "get",
+      "path": "/projects",
+      "realPath": "/projects",
+      "examples": [
+        {
+          "name": "项目列表",
+          "path": "/api/projects",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": {
+              "page_data": {
+                "page": 1,
+                "page_count": 30,
+                "count": 1
+              },
+              "list": [
+                {
+                  "id": 12,
+                  "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "note": "2021-02-24T08:42:55.284Z",
+                  "created_at": "2021-02-24T08:42:55.000Z",
+                  "updated_at": "2021-02-24T08:42:55.000Z",
+                  "admin": null
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "page": {
+          "type": "Integer",
+          "comment": "第n页",
+          "default": 1
+        },
+        "page_count": {
+          "type": "Integer",
+          "comment": "每页数量（默认30）",
+          "default": 30
+        },
+        "order": {
+          "type": "String",
+          "comment": "排序字段（默认id）"
+        },
+        "asc": {
+          "type": "Boolean",
+          "comment": "是否升序（默认false）"
+        },
+        "limit": {
+          "type": "Integer",
+          "comment": "限制n条数据（优先）"
+        },
+        "offset": {
+          "type": "Integer",
+          "comment": "跳过n条数据（优先）"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Project",
+      "title": "项目列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/project": {
+      "method": "post",
+      "path": "/project",
+      "realPath": "/project",
+      "examples": [
+        {
+          "name": "创建项目",
+          "path": "/api/project",
+          "input": {
+            "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "name": {
+          "type": "String",
+          "comment": "项目名称"
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "项目备注"
+        }
+      },
+      "params": {},
+      "group": "Project",
+      "title": "创建项目",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/project": {
+      "method": "get",
+      "path": "/project",
+      "realPath": "/project",
+      "examples": [
+        {
+          "name": "获取项目信息",
+          "path": "/api/project?project_id=12",
+          "input": {
+            "project_id": 12
+          },
+          "output": {
+            "success": true,
+            "result": {
+              "id": 12,
+              "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+              "note": "2021-02-24T08:42:55.284Z",
+              "created_at": "2021-02-24T08:42:55.000Z",
+              "updated_at": "2021-02-24T08:42:55.000Z"
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "project_id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Project",
+      "title": "获取项目信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "PUT_/project": {
+      "method": "put",
+      "path": "/project",
+      "realPath": "/project",
+      "examples": [
+        {
+          "name": "修改项目信息",
+          "path": "/api/project",
+          "input": {
+            "id": 12,
+            "note": "2021-02-24T08:42:55.284Z"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        },
+        "name": {
+          "type": "String",
+          "comment": "项目名称"
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "项目备注"
+        }
+      },
+      "params": {},
+      "group": "Project",
+      "title": "修改项目信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "DELETE_/project": {
+      "method": "delete",
+      "path": "/project",
+      "realPath": "/project",
+      "examples": [
+        {
+          "name": "删除项目",
+          "path": "/api/project?project_id=12",
+          "input": {
+            "project_id": 12
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "project_id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Project",
+      "title": "删除项目",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/project/role": {
+      "method": "post",
+      "path": "/project/role",
+      "realPath": "/project/role",
+      "examples": [
+        {
+          "name": "更新项目授权",
+          "path": "/api/project/role",
+          "input": {
+            "project_id": 12,
+            "deleted": [
+              1
+            ],
+            "added": [
+              1
+            ]
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "project_id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        },
+        "deleted": {
+          "type": "Array",
+          "comment": "删除授权管理员IDs",
+          "required": true
+        },
+        "added": {
+          "type": "Array",
+          "comment": "添加授权管理员IDs",
+          "required": true
+        }
+      },
+      "params": {},
+      "group": "Project",
+      "title": "更新项目授权",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/scheams": {
+      "method": "get",
+      "path": "/scheams",
+      "realPath": "/scheams",
+      "examples": [
+        {
+          "name": "获取模型",
+          "path": "/api/scheams",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": [
+              {
+                "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                "id": 12,
+                "tables": [
+                  {
+                    "schema": {
+                      "id": {
+                        "name": "id",
+                        "type": "Integer",
+                        "comment": "",
+                        "nullable": false,
+                        "default": null
+                      },
+                      "article": {
+                        "name": "article",
+                        "type": "String",
+                        "comment": "",
+                        "nullable": false,
+                        "default": ""
+                      },
+                      "count": {
+                        "name": "count",
+                        "type": "Integer",
+                        "comment": "",
+                        "nullable": false,
+                        "default": "0"
+                      }
+                    },
+                    "primary": "id",
+                    "id": 1,
+                    "table_name": "collect_test",
+                    "is_update": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {},
+      "params": {},
+      "group": "Schema",
+      "title": "获取模型",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/schema/list": {
+      "method": "get",
+      "path": "/schema/list",
+      "realPath": "/schema/list",
+      "examples": [
+        {
+          "name": "获取模型数据列表",
+          "path": "/api/schema/list?table=collect_test",
+          "input": {
+            "table": "collect_test"
+          },
+          "output": {
+            "success": true,
+            "result": {
+              "page_data": {
+                "page": 1,
+                "page_count": 30,
+                "count": 1
+              },
+              "list": [
+                {
+                  "id": 1,
+                  "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "count": 0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        },
+        "field": {
+          "type": "String",
+          "comment": "查询字段"
+        },
+        "operate": {
+          "type": "ENUM",
+          "comment": "查询操作符",
+          "required": false,
+          "params": [
+            "=",
+            ">",
+            ">=",
+            "<>",
+            "<",
+            "<=",
+            "like"
+          ]
+        },
+        "value": {
+          "type": "String",
+          "comment": "查询条件"
+        },
+        "page": {
+          "type": "Integer",
+          "comment": "第n页",
+          "default": 1
+        },
+        "page_count": {
+          "type": "Integer",
+          "comment": "每页数量（默认30）",
+          "default": 30
+        },
+        "order": {
+          "type": "String",
+          "comment": "排序字段（默认id）"
+        },
+        "asc": {
+          "type": "Boolean",
+          "comment": "是否升序（默认false）"
+        },
+        "limit": {
+          "type": "Integer",
+          "comment": "限制n条数据（优先）"
+        },
+        "offset": {
+          "type": "Integer",
+          "comment": "跳过n条数据（优先）"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Schema",
+      "title": "获取模型数据列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/scheam/:table": {
+      "method": "post",
+      "path": "/scheam/:table",
+      "realPath": "/scheam/:table",
+      "examples": [
+        {
+          "name": "添加表格数据",
+          "path": "/api/scheam/collect_test",
+          "input": {
+            "data": {
+              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+            }
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "data": {
+          "type": "Object",
+          "comment": "需要创建的对象",
+          "required": true
+        }
+      },
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Schema",
+      "title": "添加表格数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "PUT_/scheam/:table": {
+      "method": "put",
+      "path": "/scheam/:table",
+      "realPath": "/scheam/:table",
+      "examples": [
+        {
+          "name": "修改表格数据",
+          "path": "/api/scheam/collect_test",
+          "input": {
+            "primary": "id",
+            "data": {
+              "count": 10,
+              "id": 1,
+              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+            }
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "primary": {
+          "type": "String",
+          "comment": "主键名",
+          "required": true,
+          "default": "id"
+        },
+        "data": {
+          "type": "Object",
+          "comment": "修改后的对象",
+          "required": true
+        }
+      },
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Schema",
+      "title": "修改表格数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "DELETE_/scheam/:table": {
+      "method": "delete",
+      "path": "/scheam/:table",
+      "realPath": "/scheam/:table",
+      "examples": [
+        {
+          "name": "删除表格数据",
+          "path": "/api/scheam/collect_test?primary=id&id=1",
+          "input": {
+            "primary": "id",
+            "id": 1
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "primary": {
+          "type": "String",
+          "comment": "主键名",
+          "required": true
+        },
+        "id": {
+          "type": "String",
+          "comment": "主键值",
+          "required": true
+        }
+      },
+      "body": {},
+      "params": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "group": "Schema",
+      "title": "删除表格数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/schema/export/excel": {
+      "method": "get",
+      "path": "/schema/export/excel",
+      "realPath": "/schema/export/excel",
+      "examples": [],
+      "middlewares": {},
+      "query": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Schema",
+      "title": "导出Excel",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/schema/export/csv": {
+      "method": "get",
+      "path": "/schema/export/csv",
+      "realPath": "/schema/export/csv",
+      "examples": [],
+      "middlewares": {},
+      "query": {
+        "table": {
+          "type": "String",
+          "comment": "表名",
+          "required": true
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Schema",
+      "title": "导出CSV",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/tables": {
+      "method": "get",
+      "path": "/tables",
+      "realPath": "/tables",
+      "examples": [
+        {
+          "name": "表格列表",
+          "path": "/api/tables",
+          "input": {},
+          "output": {
+            "success": true,
+            "result": {
+              "page_data": {
+                "page": 1,
+                "page_count": 30,
+                "count": 1
+              },
+              "list": [
+                {
+                  "id": 1,
+                  "name": "collect_test",
+                  "project_id": 12,
+                  "is_offline": 0,
+                  "is_update": 1,
+                  "note": null,
+                  "created_at": "2021-02-24T08:42:55.000Z",
+                  "updated_at": "2021-02-24T08:42:55.000Z"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "page": {
+          "type": "Integer",
+          "comment": "第n页",
+          "default": 1
+        },
+        "page_count": {
+          "type": "Integer",
+          "comment": "每页数量（默认30）",
+          "default": 30
+        },
+        "order": {
+          "type": "String",
+          "comment": "排序字段（默认id）"
+        },
+        "asc": {
+          "type": "Boolean",
+          "comment": "是否升序（默认false）"
+        },
+        "limit": {
+          "type": "Integer",
+          "comment": "限制n条数据（优先）"
+        },
+        "offset": {
+          "type": "Integer",
+          "comment": "跳过n条数据（优先）"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Table",
+      "title": "表格列表",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "POST_/table": {
+      "method": "post",
+      "path": "/table",
+      "realPath": "/table",
+      "examples": [
+        {
+          "name": "添加表格数据",
+          "path": "/api/table",
+          "input": {
+            "name": "collect_test",
+            "project_id": 12
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "name": {
+          "type": "String",
+          "comment": "表名"
+        },
+        "project_id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        },
+        "database_id": {
+          "type": "NullableInteger",
+          "comment": "数据库"
+        },
+        "is_offline": {
+          "type": "Integer",
+          "comment": "是否下线"
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "备注"
+        }
+      },
+      "params": {},
+      "group": "Table",
+      "title": "添加表格数据",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "GET_/table": {
+      "method": "get",
+      "path": "/table",
+      "realPath": "/table",
+      "examples": [
+        {
+          "name": "获取表格信息",
+          "path": "/api/table?table_id=1",
+          "input": {
+            "table_id": 1
+          },
+          "output": {
+            "success": true,
+            "result": {
+              "id": 1,
+              "name": "collect_test",
+              "project_id": 12,
+              "is_offline": 0,
+              "is_update": 1,
+              "note": "2021-02-24T08:42:55.665Z",
+              "created_at": "2021-02-24T08:42:55.000Z",
+              "updated_at": "2021-02-24T08:42:55.000Z"
+            }
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "table_id": {
+          "type": "Integer",
+          "comment": "数据表ID"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Table",
+      "title": "获取表格信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "PUT_/table": {
+      "method": "put",
+      "path": "/table",
+      "realPath": "/table",
+      "examples": [
+        {
+          "name": "修改表格信息",
+          "path": "/api/table",
+          "input": {
+            "id": 1,
+            "note": "2021-02-24T08:42:55.665Z"
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {},
+      "body": {
+        "id": {
+          "type": "Integer",
+          "comment": "数据表ID"
+        },
+        "name": {
+          "type": "String",
+          "comment": "表名"
+        },
+        "project_id": {
+          "type": "Integer",
+          "comment": "项目ID"
+        },
+        "database_id": {
+          "type": "NullableInteger",
+          "comment": "数据库"
+        },
+        "is_offline": {
+          "type": "Integer",
+          "comment": "是否下线"
+        },
+        "note": {
+          "type": "NullableString",
+          "comment": "备注"
+        }
+      },
+      "params": {},
+      "group": "Table",
+      "title": "修改表格信息",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    },
+    "DELETE_/table": {
+      "method": "delete",
+      "path": "/table",
+      "realPath": "/table",
+      "examples": [
+        {
+          "name": "删除表格",
+          "path": "/api/table?table_id=1",
+          "input": {
+            "table_id": 1
+          },
+          "output": {
+            "success": true,
+            "result": "操作成功"
+          }
+        }
+      ],
+      "middlewares": {},
+      "query": {
+        "table_id": {
+          "type": "Integer",
+          "comment": "数据表ID"
+        }
+      },
+      "body": {},
+      "params": {},
+      "group": "Table",
+      "title": "删除表格",
+      "required": {},
+      "requiredOneOf": [],
+      "tested": true
+    }
+  },
+  "apiInfo": {
+    "count": 33,
+    "tested": 30,
+    "untest": [
+      "GET_/index",
+      "GET_/schema/export/excel",
+      "GET_/schema/export/csv"
+    ]
+  }
+}

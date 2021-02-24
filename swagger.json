@@ -1,0 +1,1416 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "SimpleCURD",
+    "description": "数据库管理系统API文档",
+    "version": "2021-02-24T08:42:53.260Z"
+  },
+  "basePath": "/api",
+  "schemes": [
+    "http"
+  ],
+  "tags": [
+    {
+      "name": "Admin",
+      "description": "管理员"
+    },
+    {
+      "name": "Collect",
+      "description": "数据收集"
+    },
+    {
+      "name": "Index",
+      "description": "首页"
+    },
+    {
+      "name": "Project",
+      "description": "项目"
+    },
+    {
+      "name": "Schema",
+      "description": "模型"
+    },
+    {
+      "name": "Table",
+      "description": "表格"
+    }
+  ],
+  "definitions": {},
+  "paths": {
+    "/index": {
+      "get": {
+        "tags": [
+          "Index"
+        ],
+        "summary": "测试路由",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/login": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "管理员登录",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "username",
+                "password"
+              ],
+              "properties": {
+                "username": {
+                  "description": "管理员用户名",
+                  "type": "string",
+                  "example": "yourtion"
+                },
+                "password": {
+                  "description": "管理员密码",
+                  "type": "string",
+                  "example": "123456"
+                },
+                "remember": {
+                  "description": "记住我（对Web有效，生成cookie）",
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/admin/change_password": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "更改管理员密码",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "old_password",
+                "password"
+              ],
+              "properties": {
+                "old_password": {
+                  "description": "原密码",
+                  "type": "string",
+                  "example": "123456"
+                },
+                "password": {
+                  "description": "新密码",
+                  "type": "string",
+                  "example": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/admin/logout": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "管理员退出登录",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admins": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "管理员列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "第n页",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "page_count",
+            "in": "query",
+            "description": "每页数量（默认30）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "排序字段（默认id）",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "description": "是否升序（默认false）",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "限制n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/admins/simple": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "管理员简化列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/add": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "添加管理员",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "name",
+                "password",
+                "role"
+              ],
+              "properties": {
+                "id": {
+                  "description": "管理员ID",
+                  "type": "integer"
+                },
+                "name": {
+                  "description": "管理员用户名",
+                  "type": "string",
+                  "example": "4:42:53 PM"
+                },
+                "nickname": {
+                  "description": "管理员昵称",
+                  "type": "string",
+                  "example": "Yourtion"
+                },
+                "password": {
+                  "description": "密码",
+                  "type": "string",
+                  "example": "123456789"
+                },
+                "role": {
+                  "description": "权限（super 超级管理员、editor 编辑、viewer 查看）",
+                  "type": "string",
+                  "example": "editor",
+                  "enum": [
+                    "super",
+                    "editor",
+                    "viewer"
+                  ]
+                },
+                "note": {
+                  "description": "备注",
+                  "type": "nullablestring"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/admin/edit": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "修改管理员信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/admin/delete": {
+      "delete": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "删除管理员",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "admin_id",
+            "in": "query",
+            "description": "管理员ID",
+            "required": true,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/collect/{table}": {
+      "get": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "数据表信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "创建收集数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "data"
+              ],
+              "properties": {
+                "data": {
+                  "description": "收集的数据",
+                  "type": "object",
+                  "example": {
+                    "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                  }
+                },
+                "update": {
+                  "description": "插入冲突是否更新数据",
+                  "type": "boolean"
+                },
+                "info": {
+                  "description": "是否需要插入后详情",
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "修改收集数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/collect/{table}/list": {
+      "get": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "获取收集数据列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "第n页",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "page_count",
+            "in": "query",
+            "description": "每页数量（默认30）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "排序字段（默认id）",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "description": "是否升序（默认false）",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "限制n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/collect/{table}/item": {
+      "get": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "获取收集数据条目",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "description": "键名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "data",
+            "in": "query",
+            "description": "键值",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "rank",
+            "in": "query",
+            "description": "排名字段",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "description": "是否获取总数",
+            "required": false,
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    "/collect/{table}/incr": {
+      "post": {
+        "tags": [
+          "Collect"
+        ],
+        "summary": "获取收集数据列自增",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "primary",
+                "field"
+              ],
+              "properties": {
+                "primary": {
+                  "description": "主键值",
+                  "type": "string",
+                  "example": "2"
+                },
+                "primaryName": {
+                  "description": "主键名",
+                  "type": "string"
+                },
+                "field": {
+                  "description": "增加键",
+                  "type": "string",
+                  "example": "count"
+                },
+                "count": {
+                  "description": "增加数量(默认1)",
+                  "type": "integer",
+                  "example": 2
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/projects": {
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "项目列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "第n页",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "page_count",
+            "in": "query",
+            "description": "每页数量（默认30）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "排序字段（默认id）",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "description": "是否升序（默认false）",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "限制n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/project": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "创建项目",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "项目名称",
+                  "type": "string",
+                  "example": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                },
+                "note": {
+                  "description": "项目备注",
+                  "type": "nullablestring"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "获取项目信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "description": "项目ID",
+            "required": true,
+            "type": "integer"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "修改项目信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      },
+      "delete": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "删除项目",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "description": "项目ID",
+            "required": true,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/project/role": {
+      "post": {
+        "tags": [
+          "Project"
+        ],
+        "summary": "更新项目授权",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "project_id",
+                "deleted",
+                "added"
+              ],
+              "properties": {
+                "project_id": {
+                  "description": "项目ID",
+                  "type": "integer",
+                  "example": 12
+                },
+                "deleted": {
+                  "description": "删除授权管理员IDs",
+                  "type": "array",
+                  "example": [
+                    1
+                  ]
+                },
+                "added": {
+                  "description": "添加授权管理员IDs",
+                  "type": "array",
+                  "example": [
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/scheams": {
+      "get": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "获取模型",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/schema/list": {
+      "get": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "获取模型数据列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "description": "查询字段",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "operate",
+            "in": "query",
+            "description": "查询操作符",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "=",
+              ">",
+              ">=",
+              "<>",
+              "<",
+              "<=",
+              "like"
+            ]
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "description": "查询条件",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "第n页",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "page_count",
+            "in": "query",
+            "description": "每页数量（默认30）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "排序字段（默认id）",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "description": "是否升序（默认false）",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "限制n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/scheam/{table}": {
+      "post": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "添加表格数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "data"
+              ],
+              "properties": {
+                "data": {
+                  "description": "需要创建的对象",
+                  "type": "object",
+                  "example": {
+                    "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "修改表格数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "删除表格数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "primary",
+            "in": "query",
+            "description": "主键名",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "主键值",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/schema/export/excel": {
+      "get": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "导出Excel",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/schema/export/csv": {
+      "get": {
+        "tags": [
+          "Schema"
+        ],
+        "summary": "导出CSV",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "description": "表名",
+            "required": true,
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "/tables": {
+      "get": {
+        "tags": [
+          "Table"
+        ],
+        "summary": "表格列表",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "第n页",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "page_count",
+            "in": "query",
+            "description": "每页数量（默认30）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "排序字段（默认id）",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asc",
+            "in": "query",
+            "description": "是否升序（默认false）",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "限制n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "跳过n条数据（优先）",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "/table": {
+      "post": {
+        "tags": [
+          "Table"
+        ],
+        "summary": "添加表格数据",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "请求体",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "表名",
+                  "type": "string",
+                  "example": "collect_test"
+                },
+                "project_id": {
+                  "description": "项目ID",
+                  "type": "integer",
+                  "example": 12
+                },
+                "database_id": {
+                  "description": "数据库",
+                  "type": "nullableinteger"
+                },
+                "is_offline": {
+                  "description": "是否下线",
+                  "type": "integer"
+                },
+                "note": {
+                  "description": "备注",
+                  "type": "nullablestring"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Table"
+        ],
+        "summary": "获取表格信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table_id",
+            "in": "query",
+            "description": "数据表ID",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Table"
+        ],
+        "summary": "修改表格信息",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": []
+      },
+      "delete": {
+        "tags": [
+          "Table"
+        ],
+        "summary": "删除表格",
+        "description": "",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table_id",
+            "in": "query",
+            "description": "数据表ID",
+            "required": false,
+            "type": "integer"
+          }
+        ]
+      }
+    }
+  }
+}

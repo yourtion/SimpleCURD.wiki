@@ -1,0 +1,739 @@
+{
+  "variables": [
+    {
+      "enabled": true,
+      "key": "HOST",
+      "value": "http://127.0.0.1:4000/api",
+      "type": "text"
+    }
+  ],
+  "info": {
+    "name": "SimpleCURD",
+    "_postman_id": "",
+    "description": "数据库管理系统API文档",
+    "schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "首页",
+      "item": [
+        {
+          "name": "测试路由",
+          "request": {
+            "url": "{{HOST}}/index",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "管理员",
+      "item": [
+        {
+          "name": "管理员登录",
+          "request": {
+            "url": "{{HOST}}/admin/login",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "description": "管理员用户名"
+                },
+                {
+                  "key": "password",
+                  "description": "管理员密码"
+                },
+                {
+                  "key": "remember",
+                  "description": "记住我（对Web有效，生成cookie）"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "更改管理员密码",
+          "request": {
+            "url": "{{HOST}}/admin/change_password",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "old_password",
+                  "description": "原密码"
+                },
+                {
+                  "key": "password",
+                  "description": "新密码"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "管理员退出登录",
+          "request": {
+            "url": "{{HOST}}/admin/logout",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "管理员列表",
+          "request": {
+            "url": "{{HOST}}/admins",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "管理员简化列表",
+          "request": {
+            "url": "{{HOST}}/admins/simple",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "添加管理员",
+          "request": {
+            "url": "{{HOST}}/admin/add",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "description": "管理员ID"
+                },
+                {
+                  "key": "name",
+                  "description": "管理员用户名"
+                },
+                {
+                  "key": "nickname",
+                  "description": "管理员昵称"
+                },
+                {
+                  "key": "password",
+                  "description": "密码"
+                },
+                {
+                  "key": "role",
+                  "description": "权限（super 超级管理员、editor 编辑、viewer 查看）"
+                },
+                {
+                  "key": "note",
+                  "description": "备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "修改管理员信息",
+          "request": {
+            "url": "{{HOST}}/admin/edit",
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "description": "管理员ID"
+                },
+                {
+                  "key": "name",
+                  "description": "管理员用户名"
+                },
+                {
+                  "key": "nickname",
+                  "description": "管理员昵称"
+                },
+                {
+                  "key": "password",
+                  "description": "密码"
+                },
+                {
+                  "key": "role",
+                  "description": "权限（super 超级管理员、editor 编辑、viewer 查看）"
+                },
+                {
+                  "key": "note",
+                  "description": "备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "删除管理员",
+          "request": {
+            "url": "{{HOST}}/admin/delete",
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "模型",
+      "item": [
+        {
+          "name": "获取模型",
+          "request": {
+            "url": "{{HOST}}/scheams",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "获取模型数据列表",
+          "request": {
+            "url": "{{HOST}}/schema/list",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "添加表格数据",
+          "request": {
+            "url": "{{HOST}}/scheam/:table",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "data",
+                  "description": "需要创建的对象"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "修改表格数据",
+          "request": {
+            "url": "{{HOST}}/scheam/:table",
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "primary",
+                  "description": "主键名"
+                },
+                {
+                  "key": "data",
+                  "description": "修改后的对象"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "删除表格数据",
+          "request": {
+            "url": "{{HOST}}/scheam/:table",
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "导出Excel",
+          "request": {
+            "url": "{{HOST}}/schema/export/excel",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "导出CSV",
+          "request": {
+            "url": "{{HOST}}/schema/export/csv",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "数据收集",
+      "item": [
+        {
+          "name": "数据表信息",
+          "request": {
+            "url": "{{HOST}}/collect/:table",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "创建收集数据",
+          "request": {
+            "url": "{{HOST}}/collect/:table",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "data",
+                  "description": "收集的数据"
+                },
+                {
+                  "key": "update",
+                  "description": "插入冲突是否更新数据"
+                },
+                {
+                  "key": "info",
+                  "description": "是否需要插入后详情"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "修改收集数据",
+          "request": {
+            "url": "{{HOST}}/collect/:table",
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "field",
+                  "description": "唯一键名"
+                },
+                {
+                  "key": "data",
+                  "description": "需要修改的对象"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "获取收集数据列表",
+          "request": {
+            "url": "{{HOST}}/collect/:table/list",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "获取收集数据条目",
+          "request": {
+            "url": "{{HOST}}/collect/:table/item",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "获取收集数据列自增",
+          "request": {
+            "url": "{{HOST}}/collect/:table/incr",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "primary",
+                  "description": "主键值"
+                },
+                {
+                  "key": "primaryName",
+                  "description": "主键名"
+                },
+                {
+                  "key": "field",
+                  "description": "增加键"
+                },
+                {
+                  "key": "count",
+                  "description": "增加数量(默认1)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "项目",
+      "item": [
+        {
+          "name": "项目列表",
+          "request": {
+            "url": "{{HOST}}/projects",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "创建项目",
+          "request": {
+            "url": "{{HOST}}/project",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "description": "项目名称"
+                },
+                {
+                  "key": "note",
+                  "description": "项目备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "获取项目信息",
+          "request": {
+            "url": "{{HOST}}/project",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "修改项目信息",
+          "request": {
+            "url": "{{HOST}}/project",
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "description": "项目ID"
+                },
+                {
+                  "key": "name",
+                  "description": "项目名称"
+                },
+                {
+                  "key": "note",
+                  "description": "项目备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "删除项目",
+          "request": {
+            "url": "{{HOST}}/project",
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "更新项目授权",
+          "request": {
+            "url": "{{HOST}}/project/role",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "project_id",
+                  "description": "项目ID"
+                },
+                {
+                  "key": "deleted",
+                  "description": "删除授权管理员IDs"
+                },
+                {
+                  "key": "added",
+                  "description": "添加授权管理员IDs"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "表格",
+      "item": [
+        {
+          "name": "表格列表",
+          "request": {
+            "url": "{{HOST}}/tables",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "添加表格数据",
+          "request": {
+            "url": "{{HOST}}/table",
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "description": "表名"
+                },
+                {
+                  "key": "project_id",
+                  "description": "项目ID"
+                },
+                {
+                  "key": "database_id",
+                  "description": "数据库"
+                },
+                {
+                  "key": "is_offline",
+                  "description": "是否下线"
+                },
+                {
+                  "key": "note",
+                  "description": "备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "获取表格信息",
+          "request": {
+            "url": "{{HOST}}/table",
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "修改表格信息",
+          "request": {
+            "url": "{{HOST}}/table",
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "description": "数据表ID"
+                },
+                {
+                  "key": "name",
+                  "description": "表名"
+                },
+                {
+                  "key": "project_id",
+                  "description": "项目ID"
+                },
+                {
+                  "key": "database_id",
+                  "description": "数据库"
+                },
+                {
+                  "key": "is_offline",
+                  "description": "是否下线"
+                },
+                {
+                  "key": "note",
+                  "description": "备注"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "删除表格",
+          "request": {
+            "url": "{{HOST}}/table",
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
