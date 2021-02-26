@@ -1,5 +1,5 @@
 
-    // SimpleCURD 2/24/2021 4:42:56 PM
+    // SimpleCURD 2/24/2021 5:41:20 PM
     import axios from 'axios';
     const BASE = "http://127.0.0.1:4000/api";
 

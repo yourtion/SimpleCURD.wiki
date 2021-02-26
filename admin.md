@@ -62,7 +62,7 @@ output = {
 // 更改管理员密码 - /api/admin/change_password 
 input = {
   "old_password": "123456",
-  "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+  "password": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
 };
 output = {
   "success": true,
@@ -132,7 +132,7 @@ output = {
         "role": "super",
         "note": null,
         "created_at": "2019-10-08T09:48:21.000Z",
-        "updated_at": "2021-02-24T08:42:53.000Z"
+        "updated_at": "2021-02-24T09:41:19.000Z"
       }
     ]
   }
@@ -183,7 +183,7 @@ output = {
 ```javascript
 // 添加管理员 - /api/admin/add 
 input = {
-  "name": "4:42:53 PM",
+  "name": "5:41:19 PM",
   "password": "123456789",
   "role": "editor",
   "nickname": "Yourtion"
@@ -215,9 +215,9 @@ output = {
 ```javascript
 // 修改管理员信息 - /api/admin/edit 
 input = {
-  "id": 13,
-  "nickname": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)",
-  "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+  "id": 16,
+  "nickname": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+  "password": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
 };
 output = {
   "success": true,
@@ -239,9 +239,9 @@ output = {
 ### 使用示例：
 
 ```javascript
-// 删除管理员 - /api/admin/delete?admin_id=13 
+// 删除管理员 - /api/admin/delete?admin_id=16 
 input = {
-  "admin_id": 13
+  "admin_id": 16
 };
 output = {
   "success": true,

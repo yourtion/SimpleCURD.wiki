@@ -2,11 +2,11 @@
   "info": {
     "title": "SimpleCURD",
     "description": "数据库管理系统API文档",
-    "version": "2021-02-24T08:42:53.260Z",
+    "version": "2021-02-24T09:41:18.767Z",
     "host": "http://127.0.0.1:4000",
     "basePath": "/api"
   },
-  "genTime": "2/24/2021 4:42:56 PM",
+  "genTime": "2/24/2021 5:41:20 PM",
   "errorManager": {
     "map": {},
     "codes": {}
@@ -316,7 +316,7 @@
           "path": "/api/admin/change_password",
           "input": {
             "old_password": "123456",
-            "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+            "password": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
           },
           "output": {
             "success": true,
@@ -404,7 +404,7 @@
                   "role": "super",
                   "note": null,
                   "created_at": "2019-10-08T09:48:21.000Z",
-                  "updated_at": "2021-02-24T08:42:53.000Z"
+                  "updated_at": "2021-02-24T09:41:19.000Z"
                 }
               ]
             }
@@ -487,7 +487,7 @@
           "name": "添加管理员",
           "path": "/api/admin/add",
           "input": {
-            "name": "4:42:53 PM",
+            "name": "5:41:19 PM",
             "password": "123456789",
             "role": "editor",
             "nickname": "Yourtion"
@@ -547,9 +547,9 @@
           "name": "修改管理员信息",
           "path": "/api/admin/edit",
           "input": {
-            "id": 13,
-            "nickname": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)",
-            "password": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+            "id": 16,
+            "nickname": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+            "password": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
           },
           "output": {
             "success": true,
@@ -604,9 +604,9 @@
       "examples": [
         {
           "name": "删除管理员",
-          "path": "/api/admin/delete?admin_id=13",
+          "path": "/api/admin/delete?admin_id=16",
           "input": {
-            "admin_id": 13
+            "admin_id": 16
           },
           "output": {
             "success": true,
@@ -698,7 +698,7 @@
           "path": "/api/collect/collect_test",
           "input": {
             "data": {
-              "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+              "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
             }
           },
           "output": {
@@ -713,7 +713,7 @@
             "data": {
               "count": 30,
               "id": 1,
-              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+              "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
             },
             "update": true
           },
@@ -821,12 +821,12 @@
               "list": [
                 {
                   "id": 1,
-                  "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
                   "count": 30
                 },
                 {
                   "id": 2,
-                  "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
                   "count": 0
                 }
               ]
@@ -895,7 +895,7 @@
             "success": true,
             "result": {
               "id": 2,
-              "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+              "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
               "count": 2,
               "rank": 1
             }
@@ -1014,11 +1014,11 @@
               },
               "list": [
                 {
-                  "id": 12,
-                  "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-                  "note": "2021-02-24T08:42:55.284Z",
-                  "created_at": "2021-02-24T08:42:55.000Z",
-                  "updated_at": "2021-02-24T08:42:55.000Z",
+                  "id": 15,
+                  "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+                  "note": "2021-02-24T09:41:20.357Z",
+                  "created_at": "2021-02-24T09:41:20.000Z",
+                  "updated_at": "2021-02-24T09:41:20.000Z",
                   "admin": null
                 }
               ]
@@ -1072,7 +1072,7 @@
           "name": "创建项目",
           "path": "/api/project",
           "input": {
-            "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+            "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
           },
           "output": {
             "success": true,
@@ -1106,18 +1106,18 @@
       "examples": [
         {
           "name": "获取项目信息",
-          "path": "/api/project?project_id=12",
+          "path": "/api/project?project_id=15",
           "input": {
-            "project_id": 12
+            "project_id": 15
           },
           "output": {
             "success": true,
             "result": {
-              "id": 12,
-              "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-              "note": "2021-02-24T08:42:55.284Z",
-              "created_at": "2021-02-24T08:42:55.000Z",
-              "updated_at": "2021-02-24T08:42:55.000Z"
+              "id": 15,
+              "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+              "note": "2021-02-24T09:41:20.357Z",
+              "created_at": "2021-02-24T09:41:20.000Z",
+              "updated_at": "2021-02-24T09:41:20.000Z"
             }
           }
         }
@@ -1146,8 +1146,8 @@
           "name": "修改项目信息",
           "path": "/api/project",
           "input": {
-            "id": 12,
-            "note": "2021-02-24T08:42:55.284Z"
+            "id": 15,
+            "note": "2021-02-24T09:41:20.357Z"
           },
           "output": {
             "success": true,
@@ -1185,9 +1185,9 @@
       "examples": [
         {
           "name": "删除项目",
-          "path": "/api/project?project_id=12",
+          "path": "/api/project?project_id=15",
           "input": {
-            "project_id": 12
+            "project_id": 15
           },
           "output": {
             "success": true,
@@ -1219,7 +1219,7 @@
           "name": "更新项目授权",
           "path": "/api/project/role",
           "input": {
-            "project_id": 12,
+            "project_id": 15,
             "deleted": [
               1
             ],
@@ -1271,8 +1271,8 @@
             "success": true,
             "result": [
               {
-                "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-                "id": 12,
+                "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+                "id": 15,
                 "tables": [
                   {
                     "schema": {
@@ -1341,7 +1341,7 @@
               "list": [
                 {
                   "id": 1,
-                  "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+                  "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
                   "count": 0
                 }
               ]
@@ -1423,7 +1423,7 @@
           "path": "/api/scheam/collect_test",
           "input": {
             "data": {
-              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+              "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
             }
           },
           "output": {
@@ -1467,7 +1467,7 @@
             "data": {
               "count": 10,
               "id": 1,
-              "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+              "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
             }
           },
           "output": {
@@ -1612,12 +1612,12 @@
                 {
                   "id": 1,
                   "name": "collect_test",
-                  "project_id": 12,
+                  "project_id": 15,
                   "is_offline": 0,
                   "is_update": 1,
                   "note": null,
-                  "created_at": "2021-02-24T08:42:55.000Z",
-                  "updated_at": "2021-02-24T08:42:55.000Z"
+                  "created_at": "2021-02-24T09:41:20.000Z",
+                  "updated_at": "2021-02-24T09:41:20.000Z"
                 }
               ]
             }
@@ -1671,7 +1671,7 @@
           "path": "/api/table",
           "input": {
             "name": "collect_test",
-            "project_id": 12
+            "project_id": 15
           },
           "output": {
             "success": true,
@@ -1726,12 +1726,12 @@
             "result": {
               "id": 1,
               "name": "collect_test",
-              "project_id": 12,
+              "project_id": 15,
               "is_offline": 0,
               "is_update": 1,
-              "note": "2021-02-24T08:42:55.665Z",
-              "created_at": "2021-02-24T08:42:55.000Z",
-              "updated_at": "2021-02-24T08:42:55.000Z"
+              "note": "2021-02-24T09:41:20.518Z",
+              "created_at": "2021-02-24T09:41:20.000Z",
+              "updated_at": "2021-02-24T09:41:20.000Z"
             }
           }
         }
@@ -1761,7 +1761,7 @@
           "path": "/api/table",
           "input": {
             "id": 1,
-            "note": "2021-02-24T08:42:55.665Z"
+            "note": "2021-02-24T09:41:20.518Z"
           },
           "output": {
             "success": true,

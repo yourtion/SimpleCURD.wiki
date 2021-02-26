@@ -32,12 +32,12 @@ output = {
       {
         "id": 1,
         "name": "collect_test",
-        "project_id": 12,
+        "project_id": 15,
         "is_offline": 0,
         "is_update": 1,
         "note": null,
-        "created_at": "2021-02-24T08:42:55.000Z",
-        "updated_at": "2021-02-24T08:42:55.000Z"
+        "created_at": "2021-02-24T09:41:20.000Z",
+        "updated_at": "2021-02-24T09:41:20.000Z"
       }
     ]
   }
@@ -65,7 +65,7 @@ output = {
 // 添加表格数据 - /api/table 
 input = {
   "name": "collect_test",
-  "project_id": 12
+  "project_id": 15
 };
 output = {
   "success": true,
@@ -96,12 +96,12 @@ output = {
   "result": {
     "id": 1,
     "name": "collect_test",
-    "project_id": 12,
+    "project_id": 15,
     "is_offline": 0,
     "is_update": 1,
-    "note": "2021-02-24T08:42:55.665Z",
-    "created_at": "2021-02-24T08:42:55.000Z",
-    "updated_at": "2021-02-24T08:42:55.000Z"
+    "note": "2021-02-24T09:41:20.518Z",
+    "created_at": "2021-02-24T09:41:20.000Z",
+    "updated_at": "2021-02-24T09:41:20.000Z"
   }
 };
 
@@ -128,7 +128,7 @@ output = {
 // 修改表格信息 - /api/table 
 input = {
   "id": 1,
-  "note": "2021-02-24T08:42:55.665Z"
+  "note": "2021-02-24T09:41:20.518Z"
 };
 output = {
   "success": true,

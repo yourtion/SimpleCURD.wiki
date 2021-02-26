@@ -15,8 +15,8 @@ output = {
   "success": true,
   "result": [
     {
-      "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-      "id": 12,
+      "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+      "id": 15,
       "tables": [
         {
           "schema": {
@@ -91,7 +91,7 @@ output = {
     "list": [
       {
         "id": 1,
-        "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+        "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
         "count": 0
       }
     ]
@@ -117,7 +117,7 @@ output = {
 // 添加表格数据 - /api/scheam/collect_test 
 input = {
   "data": {
-    "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+    "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
   }
 };
 output = {
@@ -148,7 +148,7 @@ input = {
   "data": {
     "count": 10,
     "id": 1,
-    "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+    "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
   }
 };
 output = {

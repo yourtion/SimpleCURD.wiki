@@ -30,11 +30,11 @@ output = {
     },
     "list": [
       {
-        "id": 12,
-        "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-        "note": "2021-02-24T08:42:55.284Z",
-        "created_at": "2021-02-24T08:42:55.000Z",
-        "updated_at": "2021-02-24T08:42:55.000Z",
+        "id": 15,
+        "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+        "note": "2021-02-24T09:41:20.357Z",
+        "created_at": "2021-02-24T09:41:20.000Z",
+        "updated_at": "2021-02-24T09:41:20.000Z",
         "admin": null
       }
     ]
@@ -59,7 +59,7 @@ output = {
 ```javascript
 // 创建项目 - /api/project 
 input = {
-  "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+  "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
 };
 output = {
   "success": true,
@@ -81,18 +81,18 @@ output = {
 ### 使用示例：
 
 ```javascript
-// 获取项目信息 - /api/project?project_id=12 
+// 获取项目信息 - /api/project?project_id=15 
 input = {
-  "project_id": 12
+  "project_id": 15
 };
 output = {
   "success": true,
   "result": {
-    "id": 12,
-    "name": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
-    "note": "2021-02-24T08:42:55.284Z",
-    "created_at": "2021-02-24T08:42:55.000Z",
-    "updated_at": "2021-02-24T08:42:55.000Z"
+    "id": 15,
+    "name": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
+    "note": "2021-02-24T09:41:20.357Z",
+    "created_at": "2021-02-24T09:41:20.000Z",
+    "updated_at": "2021-02-24T09:41:20.000Z"
   }
 };
 
@@ -115,8 +115,8 @@ output = {
 ```javascript
 // 修改项目信息 - /api/project 
 input = {
-  "id": 12,
-  "note": "2021-02-24T08:42:55.284Z"
+  "id": 15,
+  "note": "2021-02-24T09:41:20.357Z"
 };
 output = {
   "success": true,
@@ -138,9 +138,9 @@ output = {
 ### 使用示例：
 
 ```javascript
-// 删除项目 - /api/project?project_id=12 
+// 删除项目 - /api/project?project_id=15 
 input = {
-  "project_id": 12
+  "project_id": 15
 };
 output = {
   "success": true,
@@ -166,7 +166,7 @@ output = {
 ```javascript
 // 更新项目授权 - /api/project/role 
 input = {
-  "project_id": 12,
+  "project_id": 15,
   "deleted": [
     1
   ],

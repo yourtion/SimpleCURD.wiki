@@ -69,7 +69,7 @@ output = {
 // 创建收集数据 - /api/collect/collect_test 
 input = {
   "data": {
-    "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+    "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
   }
 };
 output = {
@@ -82,7 +82,7 @@ input = {
   "data": {
     "count": 30,
     "id": 1,
-    "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+    "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
   },
   "update": true
 };
@@ -155,12 +155,12 @@ output = {
     "list": [
       {
         "id": 1,
-        "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+        "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
         "count": 30
       },
       {
         "id": 2,
-        "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+        "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
         "count": 0
       }
     ]
@@ -197,7 +197,7 @@ output = {
   "success": true,
   "result": {
     "id": 2,
-    "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)",
+    "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)",
     "count": 2,
     "rank": 1
   }

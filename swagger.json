@@ -3,7 +3,7 @@
   "info": {
     "title": "SimpleCURD",
     "description": "数据库管理系统API文档",
-    "version": "2021-02-24T08:42:53.260Z"
+    "version": "2021-02-24T09:41:18.767Z"
   },
   "basePath": "/api",
   "schemes": [
@@ -148,7 +148,7 @@
                 "password": {
                   "description": "新密码",
                   "type": "string",
-                  "example": "Wed Feb 24 2021 16:42:54 GMT+0800 (China Standard Time)"
+                  "example": "Wed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
                 }
               }
             }
@@ -301,7 +301,7 @@
                 "name": {
                   "description": "管理员用户名",
                   "type": "string",
-                  "example": "4:42:53 PM"
+                  "example": "5:41:19 PM"
                 },
                 "nickname": {
                   "description": "管理员昵称",
@@ -451,7 +451,7 @@
                   "description": "收集的数据",
                   "type": "object",
                   "example": {
-                    "article": "CWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                    "article": "CWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
                   }
                 },
                 "update": {
@@ -780,7 +780,7 @@
                 "name": {
                   "description": "项目名称",
                   "type": "string",
-                  "example": "PWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                  "example": "PWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
                 },
                 "note": {
                   "description": "项目备注",
@@ -900,7 +900,7 @@
                 "project_id": {
                   "description": "项目ID",
                   "type": "integer",
-                  "example": 12
+                  "example": 15
                 },
                 "deleted": {
                   "description": "删除授权管理员IDs",
@@ -1085,7 +1085,7 @@
                   "description": "需要创建的对象",
                   "type": "object",
                   "example": {
-                    "article": "AWed Feb 24 2021 16:42:53 GMT+0800 (China Standard Time)"
+                    "article": "AWed Feb 24 2021 17:41:19 GMT+0800 (China Standard Time)"
                   }
                 }
               }
@@ -1319,7 +1319,7 @@
                 "project_id": {
                   "description": "项目ID",
                   "type": "integer",
-                  "example": 12
+                  "example": 15
                 },
                 "database_id": {
                   "description": "数据库",
