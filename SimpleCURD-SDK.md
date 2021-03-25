@@ -1,5 +1,3 @@
-# SimpleCURD SDK
-
 ## 使用方法
 
 ```javascript
